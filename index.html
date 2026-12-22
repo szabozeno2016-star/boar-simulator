@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Boar Simulator</title>
+<meta name="claude:search" content="Boar Simulator, a 3D browser sandbox comedy game. You steer an out-of-control wild boar round an island with a town, farm, park, forest, mountain and lake, headbutting, licking and launching everything for points. Chaotic ragdoll physics toy in the spirit of animal simulator games.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Game view"></canvas>
+<div id="bubbles" aria-hidden="true"></div>
+
+<!-- heads-up display -->
+<div id="hud" hidden>
+  <section id="tl"><div id="score">0</div><div id="combo"></div>
+    <div id="chaos"><i id="chaosbar"></i><span>Chaos</span></div><div id="tusks" aria-label="Wanted level"></div></section>
+  <section id="tr"><h2 id="ot"></h2><p id="od"></p><div id="obar"><i></i></div><p id="on"></p><p id="nx"></p></section>
+  <section id="bl"><canvas id="map" width="264" height="264"></canvas><div id="cond"></div></section>
+  <ul id="feed"></ul>
+  <section id="keys"><p><b>WASD</b> move</p><p><b>Space</b> jump, again to flip</p><p><b>Shift</b> sprint</p><p><b>Click</b> headbutt, hold for more</p><p><b>E</b> tongue</p><p><b>R</b> get unstuck</p><p><b>M</b> map</p><p><b>Q</b> next objective</p><p><b>H</b> hide this</p></section>
+  <div id="prompt" hidden><b>E</b><span></span></div><div id="race" hidden></div>
+  <div id="region"></div>
+</div>
+<div id="banner" role="status"></div>
+<div id="toasts" role="status"></div>
+<div id="touch" hidden><div id="stick"><i></i></div><button id="tp" aria-label="Pause">II</button><button id="tm" aria-label="Map">Map</button><button id="tl2">Lick</button><button id="tj">Jump</button><button id="tc">Butt</button></div>
+
+<!-- menus -->
+<main id="menu" data-screen="load">
+  <div class="screen" id="load"><h1><span>Boar</span><span>Simulator</span></h1><div id="bar"><i></i></div><p id="msg">Waking the boar</p></div>
+  <div class="screen" id="home"><h1><span>Boar</span><span>Simulator</span></h1><p class="tag">He was told to stay in the pen.</p>
+    <nav><button id="play">Play</button><button data-go="goals">Objectives</button><button data-go="perks">Powers and medals</button><button data-go="set">Settings</button></nav><p id="best"></p></div>
+  <div class="screen" id="pause"><h2>Paused</h2><p class="tag">The boar is pretending to be a rock.</p>
+    <nav><button id="resume">Carry on</button><button data-go="goals">Objectives</button><button data-go="perks">Powers and medals</button><button data-go="set">Settings</button><button id="restart">Restart</button><button id="quit">Main menu</button></nav></div>
+  <div class="screen" id="atlas"><h2>Tuskwood</h2><div id="mapbox"><canvas id="bigmap" width="1240" height="1240" aria-label="Map of the island"></canvas></div><div id="mapside"><p class="tag">Paused. Pick a pin to follow it, or any spot to mark it.</p><p id="mapinfo"></p><h3>Post the boar to</h3><nav id="mail"></nav><nav><button id="mapback">Back to it</button></nav></div></div>
+  <div class="screen wide" id="goals"><h2>Objectives</h2><p class="tag">All optional. Pick one to follow, or ignore the lot.</p><div id="goallist"></div><h3>Achievements <span id="featn"></span></h3><div id="featlist"></div><nav><button data-back>Back</button></nav></div>
+  <div class="screen wide" id="perks"><h2>Powers</h2><p class="tag">Finish objectives to unlock them. Press one to switch it on or off.</p><div id="perklist"></div><h3>Medals</h3><div id="reclist"></div><nav><button data-back>Back</button></nav></div>
+  <div class="screen" id="set"><h2>Settings</h2>
+    <label>Graphics<select id="s-quality"><option value="low">Potato</option><option value="medium">Respectable</option><option value="high">Every hair</option></select></label>
+    <label>Music<input id="s-music" type="range" min="0" max="1" step=".05"></label>
+    <label>Sound effects<input id="s-sfx" type="range" min="0" max="1" step=".05"></label>
+    <label>Mouse speed<input id="s-sens" type="range" min=".3" max="2.5" step=".1"></label>
+    <label>Glitches<select id="s-chaos"><option value="0">None</option><option value="1">Normal amount</option><option value="2.5">Unwise</option></select></label>
+    <label class="tick"><input id="s-shake" type="checkbox">Camera shake</label>
+    <label class="tick"><input id="s-invert" type="checkbox">Invert up and down</label>
+    <nav><button data-back>Back</button><button id="defaults" class="quiet">Reset these settings</button><button id="wipe" class="quiet">Forget my progress</button></nav></div>
+  <div class="screen" id="wipeit"><h2>Forget everything?</h2><p class="tag">Objectives, powers, medals, achievements, truffles, hat and best score all go back to zero. Your settings stay.</p><nav><button id="wipeno">Keep it</button><button id="wipeyes">Forget it all</button></nav></div>
+  <footer><claude-share></claude-share><claude-comment></claude-comment></footer>
+</main>
+
+<script type="importmap">{"imports":{
+  "three":"./lib/three.module.js",
+  "@dimforge/rapier3d-compat":"./lib/rapier.js"}}</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
