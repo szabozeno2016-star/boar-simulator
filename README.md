@@ -2,15 +2,11 @@
 
 A 3D browser sandbox game. You are a wild boar who was told to stay in the pen. Headbutt, lick, drive, fly and fall off things on an island with a town, farm, forest, mountain, lake and funfair.
 
-## Play it on your computer
+## Play
 
-The game has to be opened through a small web server, not by double-clicking `index.html`. With Python installed, open a terminal in this folder and run:
+**[Play Boar Simulator in your browser](https://szabozeno2016-star.github.io/boar-simulator/)**
 
-```
-python -m http.server 8000
-```
-
-Then open http://localhost:8000 in your browser.
+Nothing to install. A computer with a mouse works best, and the first load is about 11 MB before the music.
 
 ## Controls
 
